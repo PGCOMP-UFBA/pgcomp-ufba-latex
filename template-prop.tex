@@ -55,6 +55,10 @@
 \usepackage{fancybox} %para caixa de texto.
 
 % for comments while writing.
+% Atenção (Portaria CAPES nº 494/2026, art. 15): é vedado inserir no trabalho
+% ou nos metadados do PDF conteúdo oculto (texto na cor do fundo, fonte
+% minúscula, camadas, \phantom etc.) ou instruções destinadas a manipular
+% sistemas automatizados de avaliação. Remova estas notas da versão final.
 \usepackage{color}
 \newcommand{\advisor}[1]{\textcolor{red}{\bf [Advisor]: #1}}
 \newcommand{\you}[1]{\textcolor{blue}{[You]: #1}}
@@ -303,6 +307,35 @@ $j \gets 1$\;
 
 %% Parte pos-textual
 \backmatter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Declaração de uso de Inteligência Artificial / AI use statement
+% Obrigatória: Portaria CAPES nº 494, de 10/12/2026, art. 14 -- o uso de
+% sistemas de IA na elaboração do trabalho deve ser declarado no próprio
+% trabalho, com indicação dos sistemas utilizados e da finalidade do uso.
+% POSIÇÃO OBRIGATÓRIA: logo após \backmatter e imediatamente antes das
+% referências. A classe gera erro se a declaração faltar ou vier depois
+% das referências.
+% O texto sai em inglês ou português conforme a opção de idioma da classe.
+%
+% - Vale para qualquer sistema de IA, não só IA generativa (art. 11): inclui
+%   IA embutida em corretores, tradutores, buscadores, ferramentas de análise
+%   de dados e de gestão de referências.
+% - Sistemas de IA não podem ser indicados como autores ou coautores e todo
+%   conteúdo gerado com IA (texto, código, dados, imagens, traduções,
+%   referências) deve ser verificado e validado pelo autor (arts. 30 e 31).
+% - Use UMA das duas opções abaixo e apague a outra.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Opção 1 / Option 1: AI was used. One \aitool per system/tool:
+% \aitool[parts of the work (optional)]{system or tool}{purpose}
+\begin{aideclaration}
+  \aitool[LIST THE CHAPTERS OR SECTIONS]{TOOL NAME (PROVIDER, VERSION)}{DESCRIBE THE PURPOSE, e.g., spelling and grammar review of the text.}
+  \aitool{TOOL NAME (PROVIDER, VERSION)}{DESCRIBE THE PURPOSE, e.g., support for a preliminary search for references, all of which were checked by the author.}
+\end{aideclaration}
+
+% Opção 2 / Option 2: no AI was used.
+%\noaideclaration
 
 % Bibliografia
 % E' aconselhavel utilizar o BibTeX a partir de um arquivo, digamos "biblio.bib".

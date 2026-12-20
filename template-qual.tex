@@ -55,6 +55,10 @@
 \usepackage{fancybox} %para caixa de texto.
 
 % for comments while writing.
+% Atenção (Portaria CAPES nº 494/2026, art. 15): é vedado inserir no trabalho
+% ou nos metadados do PDF conteúdo oculto (texto na cor do fundo, fonte
+% minúscula, camadas, \phantom etc.) ou instruções destinadas a manipular
+% sistemas automatizados de avaliação. Remova estas notas da versão final.
 \usepackage{color}
 \newcommand{\advisor}[1]{\textcolor{red}{\bf [Advisor]: #1}}
 \newcommand{\you}[1]{\textcolor{blue}{[You]: #1}}
@@ -302,6 +306,34 @@ $j \gets 1$\;
 
 %% Parte pos-textual
 \backmatter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Declaração de uso de Inteligência Artificial
+% Obrigatória: Portaria CAPES nº 494, de 10/12/2026, art. 14 -- o uso de
+% sistemas de IA na elaboração do trabalho deve ser declarado no próprio
+% trabalho, com indicação dos sistemas utilizados e da finalidade do uso.
+% POSIÇÃO OBRIGATÓRIA: logo após \backmatter e imediatamente antes das
+% referências. A classe gera erro se a declaração faltar ou vier depois
+% das referências.
+%
+% - Vale para qualquer sistema de IA, não só IA generativa (art. 11): inclui
+%   IA embutida em corretores, tradutores, buscadores, ferramentas de análise
+%   de dados e de gestão de referências.
+% - Sistemas de IA não podem ser indicados como autores ou coautores e todo
+%   conteúdo gerado com IA (texto, código, dados, imagens, traduções,
+%   referências) deve ser verificado e validado pelo autor (arts. 30 e 31).
+% - Use UMA das duas opções abaixo e apague a outra.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Opção 1: houve uso de IA. Um \aitool por sistema/ferramenta:
+% \aitool[partes do trabalho (opcional)]{sistema ou ferramenta}{finalidade}
+\begin{aideclaration}
+  \aitool[INDIQUE OS CAPÍTULOS OU SEÇÕES]{NOME DA FERRAMENTA (FORNECEDOR, VERSÃO)}{DESCREVA A FINALIDADE, p.ex., revisão ortográfica e gramatical do texto.}
+  \aitool{NOME DA FERRAMENTA (FORNECEDOR, VERSÃO)}{DESCREVA A FINALIDADE, p.ex., apoio à busca preliminar de referências bibliográficas, todas verificadas pelo autor.}
+\end{aideclaration}
+
+% Opção 2: não houve uso de IA.
+%\noaideclaration
 
 % Bibliografia
 % É aconselhável utilizar o BibTeX a partir de um arquivo, digamos "biblio.bib".

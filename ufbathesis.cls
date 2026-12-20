@@ -183,6 +183,27 @@ grau de \@degree\ em \@majorfield.}
   \gdef\@sectionname{Se\c{c}\~{a}o}
   \gdef\@appendixname{Ap\^{e}ndice}
   \gdef\@pagename{p\'{a}gina}
+  % Declaracao de uso de IA (Portaria CAPES n. 494/2026, art. 14)
+  \gdef\aideclarationname{Declara\c{c}\~{a}o de Uso de Intelig\^{e}ncia Artificial}
+  \gdef\aipurposename{Finalidade}
+  \gdef\aiscopename{Partes do trabalho}
+  \gdef\aideclarationintro{%
+  Em atendimento ao art.~14 da Portaria CAPES n\textordmasculine~494, de 10 de
+  dezembro de 2026, declaro que utilizei os sistemas de intelig\^{e}ncia
+  artificial (IA) relacionados a seguir na elabora\c{c}\~{a}o deste trabalho,
+  com as finalidades indicadas.}
+  \gdef\aideclarationclosing{%
+  Declaro, ainda, que todo conte\'{u}do produzido com aux\'{\i}lio desses
+  sistemas foi integralmente revisado, verificado e validado por mim; que
+  nenhum sistema de IA foi indicado como autor ou coautor deste trabalho; e
+  que a concep\c{c}\~{a}o, o desenho metodol\'{o}gico, a an\'{a}lise, a
+  interpreta\c{c}\~{a}o dos resultados e as conclus\~{o}es s\~{a}o de minha
+  autoria, permanecendo comigo a responsabilidade integral pelo conte\'{u}do
+  apresentado.}
+  \gdef\noaideclarationtext{%
+  Em atendimento ao art.~14 da Portaria CAPES n\textordmasculine~494, de 10 de
+  dezembro de 2026, declaro que n\~{a}o utilizei sistemas ou ferramentas de
+  intelig\^{e}ncia artificial na elabora\c{c}\~{a}o deste trabalho.}
   \gdef\@colophontext{%
   \urlstyle{rm}%
   Este volume foi tipografado em \LaTeX\ na classe \textsf{UFBAThesis}
@@ -210,6 +231,24 @@ grau de \@degree\ em \@majorfield.}
   \gdef\@sectionname{Section}
   \gdef\@appendixname{Appendix}
   \gdef\@pagename{page}
+  % AI use statement (CAPES Ordinance No. 494/2026, Art. 14)
+  \gdef\aideclarationname{Declaration of Use of Artificial Intelligence}
+  \gdef\aipurposename{Purpose}
+  \gdef\aiscopename{Parts of the work}
+  \gdef\aideclarationintro{%
+  In compliance with Article~14 of CAPES Ordinance No.~494 of 10 December
+  2026, I declare that I used the artificial intelligence (AI) systems listed
+  below in the preparation of this work, for the purposes indicated.}
+  \gdef\aideclarationclosing{%
+  I further declare that all content produced with the help of these systems
+  was fully reviewed, verified and validated by me; that no AI system has been
+  credited as an author or co-author of this work; and that the conception,
+  methodological design, analysis, interpretation of results and conclusions
+  are my own, and I retain full responsibility for the content presented.}
+  \gdef\noaideclarationtext{%
+  In compliance with Article~14 of CAPES Ordinance No.~494 of 10 December
+  2026, I declare that I did not use artificial intelligence systems or tools
+  in the preparation of this work.}
   \gdef\@colophontext{%
   \urlstyle{rm}%
   This volume has been typeset in \LaTeX with the \textsf{UFBAThesis} class
@@ -1536,4 +1575,102 @@ grau de \@degree\ em \@majorfield.}
 
 \fi\fi
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Declaracao de uso de Inteligencia Artificial
+%% Portaria CAPES n. 494, de 10/12/2026, art. 14: o uso de sistemas de IA
+%% na elaboracao de dissertacoes, teses e demais trabalhos academicos deve
+%% ser declarado no proprio trabalho, indicando os sistemas utilizados e a
+%% finalidade do uso.
+%%
+%% A declaracao e OBRIGATORIA nos documentos de pos-graduacao (qual, prop,
+%% msc, phd) e deve ficar na parte pos-textual, IMEDIATAMENTE ANTES DAS
+%% REFERENCIAS. A classe gera erro de compilacao se ela estiver ausente ou
+%% vier depois das referencias. Na graduacao (bsc) a falta gera apenas aviso.
+%%
+%% Uso (com IA), depois de \backmatter e antes de \bibliography:
+%%   \begin{aideclaration}
+%%     \aitool[Cap. 1 a 3]{Nome da ferramenta (fornecedor, versao)}{Finalidade}
+%%   \end{aideclaration}
+%%
+%% Uso (sem IA):
+%%   \noaideclaration
+%%
+%% Os textos padrao podem ser alterados com \renewcommand em
+%% \aideclarationintro, \aideclarationclosing e \noaideclarationtext.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\newif\if@ufba@aideclared \@ufba@aideclaredfalse
+\newif\if@ufba@refsstarted \@ufba@refsstartedfalse
+
+% Mensagens de erro/aviso
+\def\@ufba@ainame{Declaracao de uso de IA (Portaria CAPES 494/2026, art. 14)}
+\def\@ufba@aimissing{%
+  \if\@degreetype0
+    \ClassWarningNoLine{ufbathesis}{%
+      \@ufba@ainame\space ausente. Recomenda-se incluir
+      \string\begin{aideclaration} ou \string\noaideclaration\space
+      antes das referencias}%
+  \else
+    \ClassError{ufbathesis}{\@ufba@ainame\space ausente}{%
+      A declaracao e obrigatoria e deve ficar imediatamente antes das
+      referencias.^^JInclua \string\begin{aideclaration}...\string\end{aideclaration}
+      (houve uso de IA)^^Jou \string\noaideclaration\space (nao houve uso de IA)
+      depois de \string\backmatter\space e antes de \string\bibliography.}%
+  \fi}
+
+% Chamado no inicio das referencias
+\def\@ufba@refsstart{%
+  \if@ufba@refsstarted\else
+    \global\@ufba@refsstartedtrue
+    \if@ufba@aideclared\else\@ufba@aimissing\fi
+  \fi}
+
+% Chamado no inicio da declaracao
+\def\@ufba@aistart{%
+  \if@ufba@aideclared
+    \ClassWarning{ufbathesis}{\@ufba@ainame\space incluida mais de uma vez}%
+  \fi
+  \global\@ufba@aideclaredtrue
+  \if@ufba@refsstarted
+    \ClassError{ufbathesis}{\@ufba@ainame\space deve vir ANTES das referencias}{%
+      Mova \string\begin{aideclaration} (ou \string\noaideclaration) para
+      antes de \string\bibliography\space (ou \string\printbibliography).}%
+  \fi
+  \chapter*{\aideclarationname}%
+  \addcontentsline{toc}{chapter}{\aideclarationname}}
+
+\newenvironment{aideclaration}{%
+  \@ufba@aistart
+  \aideclarationintro\par
+  \begin{description}%
+}{%
+  \end{description}%
+  \par\aideclarationclosing\par
+}
+
+% \aitool[partes do trabalho]{sistema ou ferramenta}{finalidade}
+\newcommand{\aitool}[3][]{%
+  \item[#2] \textit{\aipurposename:} #3%
+  \ifthenelse{\equal{#1}{}}{}{\newline\textit{\aiscopename:} #1}%
+}
+
+\newcommand{\noaideclaration}{%
+  \@ufba@aistart
+  \noaideclarationtext\par
+}
+
+% Verificacao: no inicio das referencias (BibTeX, thebibliography ou
+% biblatex) e, se nao houver referencias, no fim do documento.
+\AtBeginDocument{%
+  \let\@ufba@origbibliography\bibliography
+  \def\bibliography{\@ufba@refsstart\@ufba@origbibliography}%
+  \let\@ufba@origthebibliography\thebibliography
+  \def\thebibliography{\@ufba@refsstart\@ufba@origthebibliography}%
+  \@ifundefined{printbibliography}{}{%
+    \let\@ufba@origprintbibliography\printbibliography
+    \def\printbibliography{\@ufba@refsstart\@ufba@origprintbibliography}}%
+}
+\AtEndDocument{%
+  \if@ufba@refsstarted\else
+    \if@ufba@aideclared\else\@ufba@aimissing\fi
+  \fi}
