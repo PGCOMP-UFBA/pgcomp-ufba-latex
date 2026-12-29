@@ -207,7 +207,7 @@ grau de \@degree\ em \@majorfield.}
   \gdef\@colophontext{%
   \urlstyle{rm}%
   Este volume foi tipografado em \LaTeX\ na classe \textsf{UFBAThesis}
-  (\url{www.dcc.ufba.br/~flach/ufbathesis}).
+  (\url{github.com/PGCOMP-UFBA/pgcomp-ufba-latex}).
   \if\@scr1
   Para detalhes sobre este documento, clique \Acrobatmenu{GeneralInfo}{aqui}.
   \fi}
@@ -252,7 +252,7 @@ grau de \@degree\ em \@majorfield.}
   \gdef\@colophontext{%
   \urlstyle{rm}%
   This volume has been typeset in \LaTeX with the \textsf{UFBAThesis} class
-  (\url{www.dcc.ufba.br/~flach/ufbathesis}).
+  (\url{github.com/PGCOMP-UFBA/pgcomp-ufba-latex}).
   \if\@scr1
   For details about this document, click \Acrobatmenu{GeneralInfo}{here}.
   \fi}
