@@ -375,8 +375,9 @@
 
 \@ifpackageloaded{url}{%
 \addtociteoptionlist{abnt-url-package=url}
-\def\UrlLeft{<}
-\def\UrlRight{>}
+% PGCOMP-UFBA: ABNT NBR 6023:2018/2025 nao usa < > em URLs
+\def\UrlLeft{}
+\def\UrlRight{}
 \urlstyle{same}}
 
 \provideboolean{ABNTbackref} %By AWSS

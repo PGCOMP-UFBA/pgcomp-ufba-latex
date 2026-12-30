@@ -29,6 +29,68 @@ Criação do bsc-template por Nanda Lopes em 2021.
 
 * Em caso de dúvidas, examine o template (arquivo letex) e o código do `ufbathesis.cls`.
 
+## Referências e citações (ABNT)
+
+O estilo bibliográfico (`abntex2-alf.bst` e `abntex2cite.sty`, baseados no abnTeX2 v1.9.2) foi ajustado
+às normas vigentes **ABNT NBR 6023:2025** (referências), **NBR 10520:2023** (citações) e **NBR 14724** (título da seção):
+
+* **Citações sem caixa alta**: `\cite{...}` gera *(Silva; Souza, 2020)*, e não mais *(SILVA; SOUZA, 2020)*.
+  `\citeonline{...}` continua gerando *Silva e Souza (2020)*.
+* **URLs sem `< >`** e com quebra de linha: *Disponível em: https://... Acesso em: ...*
+* **Novo campo `doi`**, impresso como *DOI: 10.xxxx/...* antes de *Disponível em:*.
+* **Caixa alta correta para letras acentuadas** na lista de referências (ÁVILA, SIMPÓSIO, COMPUTAÇÃO).
+* Título da seção **REFERÊNCIAS** (ou **REFERENCES** com a opção `en`), com as referências **alinhadas somente
+  à margem esquerda**.
+
+### Dicas para o arquivo `.bib`
+
+```bibtex
+@article{santos2021,
+  author  = {Ana Santos and Pedro Lima},
+  title   = {Detecção de falhas com {IA}},
+  journal = {Revista Brasileira de Computação Aplicada},
+  address = {Passo Fundo}, volume = {13}, number = {2}, pages = {45--60},
+  month   = may, year = {2021},
+  doi     = {10.5335/rbca.v13i2.12345},
+  url     = {https://seer.upf.br/index.php/rbca/article/view/12345},
+  urlaccessdate = {10 jan. 2025}
+}
+
+@inproceedings{oliveira2019,
+  author = {Rafael Oliveira},
+  title  = {Testes automatizados},
+  organization = {Simpósio Brasileiro de Engenharia de Software},
+  conference-number = {33}, conference-year = {2019}, conference-location = {Salvador},
+  booktitle = {Anais [...]},
+  address = {Porto Alegre}, publisher = {SBC}, year = {2019}, pages = {100--109}
+}
+
+@phdthesis{pereira2018,
+  author = {Fernanda Pereira},
+  title  = {Modelos de linguagem para o português},
+  type   = {Doutorado em Ciência da Computação},
+  school = {Universidade Federal da Bahia}, address = {Salvador}, year = {2018}
+}
+
+@misc{ibge2024,
+  author = {{Instituto Brasileiro de Geografia e Estatística}},
+  title  = {Censo demográfico 2022}, year = {2024},
+  url = {https://www.ibge.gov.br/censo}, urlaccessdate = {5 mar. 2025}
+}
+```
+
+* **Siglas no título**: proteja com chaves (`{IA}`, `{DOI}`, `{UFBA}`); sem elas, o estilo as converte para minúsculas.
+* **`doi`**: informe só o identificador (`10.xxxx/...`), sem `https://doi.org/`.
+* **Eventos**: use `organization` (nome do evento) com `conference-number`, `conference-year` e
+  `conference-location` para obter *In: SIMPÓSIO ..., 33., 2019, Salvador. Anais [...]*.
+* **Teses e dissertações**: em `type`, escreva só o grau e a área (`Doutorado em Ciência da Computação`);
+  o estilo gera *Tese (Doutorado em ...)* ou *Dissertação (Mestrado em ...)*.
+* **Entidade como autor**: escreva o nome em caixa normal, entre chaves duplas. A lista de referências o
+  coloca em caixa alta automaticamente, e a citação sai como *(Instituto Brasileiro de Geografia e Estatística, 2024)*.
+* **Ordenação**: o BibTeX ordena letras acentuadas em UTF-8 depois do Z. Para ordenar corretamente um sobrenome
+  que começa com acento, escreva a inicial com comando LaTeX: `author = {Carlos {\'A}vila}`.
+* Não use comentários `%` dentro das entradas do `.bib`: o BibTeX não os reconhece.
+
 ## Uso de Inteligência Artificial (Portaria CAPES nº 494/2026)
 
 A Portaria CAPES nº 494, de 10 de dezembro de 2026 (DOU nº 234, de 14/12/2026, Seção 1)

@@ -84,6 +84,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage{amsmath,amsfonts,amssymb,amsthm}
 \RequirePackage{babel}
+% Titulo da lista de referencias conforme ABNT NBR 14724: "Referencias"
+\@ifundefined{captionsbrazil}{}{%
+  \addto\captionsbrazil{\renewcommand{\bibname}{Refer\^{e}ncias}}}
+\@ifundefined{captionsenglish}{}{%
+  \addto\captionsenglish{\renewcommand{\bibname}{References}}}
 \RequirePackage{calc}
 \RequirePackage{ifthen}
 \RequirePackage{textcase}
@@ -1023,6 +1028,7 @@ grau de \@degree\ em \@majorfield.}
             \let\p@enumiv\@empty
             \renewcommand\theenumiv{\@arabic\c@enumiv}}%
       \sloppy
+      \raggedright % ABNT NBR 6023: alinhadas somente a margem esquerda
       \addcontentsline{toc}{chapter}{\bibname}%
       \clubpenalty4000
       \@clubpenalty \clubpenalty
@@ -1502,6 +1508,7 @@ grau de \@degree\ em \@majorfield.}
             \let\p@enumiv\@empty
             \renewcommand\theenumiv{\@arabic\c@enumiv}}%
       \sloppy
+      \raggedright % ABNT NBR 6023: alinhadas somente a margem esquerda
       \clubpenalty4000
       \@clubpenalty \clubpenalty
       \widowpenalty4000%
